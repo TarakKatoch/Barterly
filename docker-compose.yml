@@ -1,0 +1,19 @@
+services:
+  barterly:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+        - VITE_SUPABASE_PUBLISHABLE_KEY=${VITE_SUPABASE_PUBLISHABLE_KEY}
+    container_name: barterly-app
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    networks:
+      - barterly-network
+
+networks:
+  barterly-network:
+    driver: bridge
+
